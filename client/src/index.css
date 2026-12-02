@@ -18,7 +18,8 @@
   --border: #262626;
   --border-strong: #3a3a3a;
   --text: #ededed;
-  --text-muted: #a3a3a3;      /* 7.4:1 on --bg — passes 4.5:1 */
+  --text-muted: #a3a3a3;
+  /* 7.4:1 on --bg — passes 4.5:1 */
   --accent: #b8e62e;
   --radius: 6px;
 
@@ -32,7 +33,8 @@
   --rule-strong: var(--border-strong);
 
   --accent-bright: var(--accent);
-  --accent-gold: var(--accent);   /* one-accent rule: former gold details render lime */
+  --accent-gold: var(--accent);
+  /* one-accent rule: former gold details render lime */
   --accent-deep: var(--border-strong);
   --accent-fill: var(--accent);
   --accent-fill-hover: var(--accent);
@@ -44,7 +46,8 @@
   --olive-3: var(--border-strong);
 
   --status-ok: var(--accent);
-  --status-err: #d17060;          /* semantic error color, distinct from the accent */
+  --status-err: #d17060;
+  /* semantic error color, distinct from the accent */
 
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
   --font-display: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -52,15 +55,18 @@
   /* No monospace face in this system; the meta token is the pixel face. */
   --font-mono: var(--font-sans);
 
-  --step--1: 0.8125rem;
-  --step-0: 1rem;
-  --step-1: 1.125rem;
-  --step-2: clamp(1.4375rem, 1.15rem + 1.2vw, 1.875rem);
-  --step-3: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem);
-  --step-4: clamp(2.25rem, 5vw, 4rem);   /* spec §3 H1 scale */
+  /* --- Type scale — fixed hierarchy ---------------------------------------- */
+  /* H1=44px, H2=32px, H3=24px, Body=16px */
+  --step--1: 0.8125rem;     /* 13px — meta, eyebrows, captions */
+  --step-0: 1rem;           /* 16px — body text */
+  --step-1: 1.125rem;       /* 18px — lead prose */
+  --step-2: 1.5rem;         /* 24px — H3 / section titles */
+  --step-3: 2rem;           /* 32px — H2 */
+  --step-4: clamp(2.75rem, 5vw, 4rem); /* 44px — H1 / hero */
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --measure: 68ch;
+  --measure: 65ch;          /* readable line length */
+  --container-max: 800px;   /* matches --measure at base font */
   --section-gap: clamp(4rem, 8vw, 7.5rem);
 
   --ease: steps(6, end);
@@ -191,6 +197,7 @@ ol {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
@@ -198,6 +205,7 @@ ol {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
   .blink-block {
     animation: none !important;
   }
@@ -206,7 +214,7 @@ ol {
 /* --- Layout --------------------------------------------------------------- */
 
 .container {
-  width: min(100% - (var(--gutter) * 2), 1120px);
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
   margin-inline: auto;
 }
 
@@ -219,7 +227,7 @@ ol {
   padding-block: var(--section-gap);
 }
 
-.section + .section {
+.section+.section {
   border-top: 2px solid var(--rule);
 }
 
@@ -233,7 +241,7 @@ ol {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -252,10 +260,10 @@ ol {
 .back-link,
 .work-row-meta,
 .hero-meta,
-.case-section > h2,
+.case-section>h2,
 .case-nav .dir {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: var(--step--1);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.6;
@@ -278,8 +286,8 @@ ol {
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--step-3);
+  font-weight: 700;
+  font-size: var(--step-3);  /* 32px — H2 */
   letter-spacing: -0.02em;
   line-height: 1.05;
   color: var(--ink);
@@ -292,12 +300,29 @@ ol {
 .prose p {
   max-width: var(--measure);
   color: var(--ink-soft);
-  font-size: var(--step-1);
+  font-size: var(--step-1);   /* 18px — lead */
   line-height: 1.75;
+  font-weight: 400;
 }
 
-.prose p + p {
+.prose p+p {
   margin-top: 1.15rem;
+}
+
+/* H3 — consistent 24px across the site */
+.case-section > h2,
+.work-card-title,
+.project-card .card-title,
+.tl-role,
+.archive-title,
+.archive-item h3,
+.plain-list li > span:first-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);   /* 24px — H3 */
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--ink);
 }
 
 /* --- Links ---------------------------------------------------------------- */
@@ -632,7 +657,7 @@ ol {
 .hero .lede {
   font-family: var(--font-display);
   font-size: var(--step-4);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.02em;
   max-width: 20ch;
@@ -655,8 +680,8 @@ ol {
 /* Role ticker — the h1. Cycles the three roles with a glyph decode. */
 .hero-role {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -677,7 +702,7 @@ ol {
 .hero-tagline {
   margin-top: 1.5rem;
   font-size: var(--step-1);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-soft);
   max-width: 40ch;
 }
@@ -757,10 +782,12 @@ ol {
 }
 
 @keyframes blink {
+
   0%,
   55% {
     opacity: 1;
   }
+
   56%,
   100% {
     opacity: 0;
@@ -777,7 +804,8 @@ ol {
 
 .hero-portrait img {
   width: 100%;
-  height: auto; /* let aspect-ratio win over the width/height attributes */
+  height: auto;
+  /* let aspect-ratio win over the width/height attributes */
   aspect-ratio: 4 / 5;
   object-fit: cover;
   /* Real photograph — the global pixelated rule is for pixel-art assets. */
@@ -804,7 +832,8 @@ ol {
 
 .pixel-mosaic {
   position: relative;
-  height: 69px; /* three 23px rows */
+  height: 69px;
+  /* three 23px rows */
   overflow: hidden;
   pointer-events: none;
 }
@@ -866,10 +895,12 @@ ol {
 }
 
 @keyframes bot-bob {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-2px);
   }
@@ -888,11 +919,13 @@ ol {
 }
 
 @keyframes bot-blink {
+
   0%,
   86%,
   100% {
     opacity: 1;
   }
+
   90%,
   96% {
     opacity: 0;
@@ -909,10 +942,12 @@ ol {
 }
 
 @keyframes bot-step {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.25;
   }
@@ -928,11 +963,13 @@ ol {
 }
 
 @keyframes bot-flame {
+
   0%,
   100% {
     transform: translateY(0);
     opacity: 1;
   }
+
   50% {
     transform: translateY(1px);
     opacity: 0.55;
@@ -946,6 +983,7 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .bot-svg,
   .bot-antenna,
   .bot-eye,
@@ -1013,26 +1051,28 @@ ol {
 
 .work-card-title {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.01em;
   transition: color 0.15s var(--ease);
+  font-size: var(--step-2);  /* 24px — consistent H3 */
 }
 
 .work-card:hover .work-card-title {
   color: var(--accent);
 }
 
+/* Variant classes now only adjust max-width, not font-size */
 .variant-lg .work-card-title {
-  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  max-width: 60ch;
 }
 
 .variant-md .work-card-title {
-  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+  max-width: 45ch;
 }
 
 .variant-sm .work-card-title {
-  font-size: 1.15rem;
+  max-width: 35ch;
 }
 
 .work-card-sub {
@@ -1125,10 +1165,10 @@ ol {
 
 .work-row-title {
   font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 800;
+  font-size: var(--step-2);  /* 24px — H3 */
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   transition: color 0.15s var(--ease);
 }
 
@@ -1307,10 +1347,10 @@ ol {
 
 .project-card .card-title {
   font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 800;
+  font-size: var(--step-2);  /* 24px — H3 */
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--ink);
   transition: color 0.15s var(--ease);
 }
@@ -1425,6 +1465,12 @@ ol {
 }
 
 .case-section > h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-3);  /* 32px — H2 */
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--ink);
   padding-bottom: 0.75rem;
   margin-bottom: 1.75rem;
   border-bottom: 2px solid var(--rule);
@@ -1468,8 +1514,8 @@ ol {
 
 .decision h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
-  font-weight: 800;
+  font-size: var(--step-2);  /* 24px — H3 */
+  font-weight: 700;
   letter-spacing: -0.01em;
   margin-bottom: 0.6rem;
   line-height: 1.25;
@@ -1702,8 +1748,8 @@ ol {
 
 .archive-title {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.2rem;
+  font-weight: 700;
+  font-size: var(--step-2);  /* 24px — H3 */
   letter-spacing: -0.01em;
 }
 
@@ -1941,11 +1987,11 @@ ol {
 
 /* --- Utility --------------------------------------------------------------------------------- */
 
-.stack-lg > * + * {
+.stack-lg>*+* {
   margin-top: 2.5rem;
 }
 
-.stack-md > * + * {
+.stack-md>*+* {
   margin-top: 1.25rem;
 }
 

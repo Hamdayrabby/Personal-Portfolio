@@ -5,12 +5,15 @@ const BLOCKS = 12;
 const STEP_MS = 130; // one block fills per step — deliberate, not rushed
 const HOLD_MS = 380; // brief pause at 100% before the fade
 const FADE_MS = 260;
+// Minimum time before loader is allowed to show (prevents flash on fast loads)
+const MIN_SHOW_DELAY = 300;
 
 /**
  * Retro boot screen: the pixel progress bar fills block by block while a
  * percentage counts up, holds at 100%, then fades and unmounts. The whole
  * sequence runs ~2s regardless of how fast assets arrive — it is a
  * title card, not a spinner. Skipped entirely for prefers-reduced-motion.
+ * Only renders after MIN_SHOW_DELAY to avoid flash on fast connections.
  */
 export default function Loader() {
   const [reduced] = useState(
@@ -21,9 +24,16 @@ export default function Loader() {
   const [count, setCount] = useState(0);
   const [fading, setFading] = useState(false);
   const [gone, setGone] = useState(reduced);
+  const [canShow, setCanShow] = useState(false);
 
   useEffect(() => {
-    if (reduced) return undefined;
+    // Only start the "can show" timer after mount
+    const showTimer = window.setTimeout(() => setCanShow(true), MIN_SHOW_DELAY);
+    return () => window.clearTimeout(showTimer);
+  }, []);
+
+  useEffect(() => {
+    if (reduced || !canShow) return undefined;
 
     const timers = [];
     const hold = () => {
@@ -45,9 +55,9 @@ export default function Loader() {
       window.clearInterval(tick);
       timers.forEach(window.clearTimeout);
     };
-  }, [reduced]);
+  }, [reduced, canShow]);
 
-  if (gone) return null;
+  if (gone || !canShow) return null;
 
   const pct = Math.round((count / BLOCKS) * 100);
 

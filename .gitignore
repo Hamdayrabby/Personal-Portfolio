@@ -3,3 +3,6 @@ node_modules/
 dist/
 .DS_Store
 .mimosa/
+
+# Local Netlify folder
+.netlify

@@ -17,7 +17,9 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/hamday-rabby-hossain-714990234/",
   codeforces: "https://codeforces.com/profile/hamdayrabby385",
   leetcode: "https://leetcode.com/hamdayrabby385",
-  resumePdf: "https://drive.google.com/drive/folders/1XoXvKh_4OuX0FQK6tvhTnqsYz42Yz8Kd?usp=sharing",
+  // Direct PDF download (Google Drive: uc?export=download&id=FILE_ID)
+  // Replace FILE_ID with your actual PDF file ID from Drive
+  resumePdf: "https://drive.google.com/uc?export=download&id=1XoXvKh_4OuX0FQK6tvhTnqsYz42Yz8Kd",
   availability: "Open to AI engineering and backend roles",
   // TODO(owner): confirm the response-time promise below before shipping.
   responseTime: "2 working days",
