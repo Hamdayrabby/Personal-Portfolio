@@ -62,6 +62,7 @@ export default function Home() {
           <figure className="hero-portrait reveal">
             <PixelImage
               src="/assets/profile.png"
+              webpSrc="/assets/profile.webp"
               alt={`Portrait of ${profile.name}`}
               width="1024"
               height="1280"

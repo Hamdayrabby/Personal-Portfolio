@@ -441,6 +441,13 @@ ol {
   position: relative;
 }
 
+/* The <picture> wrapper (WebP source + PNG fallback) must not introduce an
+   inline box — it would break the `width: 100%` chain from figure to img. */
+.pixel-image picture {
+  display: block;
+  width: 100%;
+}
+
 /* The image itself stays visible: hiding it would make Chrome defer the
    lazy fetch (invisible images aren't fetched), deadlocking lazy + load.
    The opaque placeholder overlays it instead and simply disappears. */
@@ -800,6 +807,10 @@ ol {
   margin: 0;
   justify-self: end;
   width: min(100%, 420px);
+}
+
+.hero-portrait picture {
+  width: 100%;
 }
 
 .hero-portrait img {
@@ -1993,6 +2004,37 @@ ol {
 
 .stack-md>*+* {
   margin-top: 1.25rem;
+}
+
+/* --- Touch targets -------------------------------------------------------
+   Text links are inline and would otherwise land under 24px tall on
+   narrow screens. Below 640px the primary actions and footer links get
+   vertical padding so the hit area reaches 44px. */
+
+@media (max-width: 640px) {
+
+  .arrow-link,
+  .footer-links a,
+  .link {
+    min-height: 44px;
+    padding-block: 0.55rem;
+    /* Keep inline links from shifting the line box when padded. */
+    box-decoration-break: clone;
+  }
+
+  .footer-links {
+    gap: 0.25rem 1.5rem;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* The brand is the home link in the header — give it a real target. */
+  .brand {
+    padding-block: 0.9rem;
+  }
 }
 
 .visually-hidden {
